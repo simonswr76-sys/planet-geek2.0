@@ -1,0 +1,27 @@
+
+.kindle-library{margin:34px 0 24px;padding:20px;border:1px solid #cbd2d8;border-radius:18px;background:#fffdf7;color:#243247}
+.library-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.library-kicker{font-size:.72rem;letter-spacing:.15em;font-weight:800;color:#477da8}
+.library-heading h2{margin:5px 0;font-size:clamp(1.6rem,5vw,2.2rem);color:#253d57}
+.library-heading p{margin:0;color:#586579}
+.library-count{padding:9px 12px;border-radius:999px;background:#e6eef2;color:#315f87;font-weight:800}
+.library-tools{margin:18px 0}
+.library-search-label{display:block;font-weight:800;margin-bottom:6px}
+#library-search{width:100%;min-height:46px;padding:10px 13px;border:1px solid #aebbc4;border-radius:10px;background:#fff;color:#243247;font:inherit}
+.library-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.library-filter{min-height:40px;padding:7px 13px;border:1px solid #b8c5cd;border-radius:999px;background:#eef2f4;color:#243247}
+.library-filter.active{background:#dceaf2;border-color:#648ba5;color:#244e6c}
+.library-collection{margin-top:22px}
+.library-collection h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #d5dde1;color:#31516b;font-size:1.2rem}
+.library-book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.library-book{padding:14px;border:1px solid #d1d9dd;border-radius:13px;background:#fff;min-width:0}
+.library-book h4{margin:0 0 5px;color:#263e52;font-size:1.02rem}
+.library-book p{margin:0 0 10px;color:#647181;font-size:.88rem}
+.library-checks{display:flex;flex-wrap:wrap;gap:12px;padding:9px 0}
+.library-checks label{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:700;cursor:pointer}
+.library-checks input{width:20px;height:20px;accent-color:#477da8}
+.library-download{display:inline-block;margin-top:4px;padding:9px 12px;border-radius:9px;background:#e3edf2;border:1px solid #aebbc4;color:#243247;text-decoration:none;font-weight:800}
+.library-empty{padding:18px;text-align:center;background:#f0f3f4;border-radius:10px;color:#586579}
+.library-save-note{font-size:.82rem;color:#58715f;margin:16px 0 0}
+@media(max-width:650px){.kindle-library{padding:14px}.library-book-grid{grid-template-columns:1fr}.library-heading{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.kindle-library *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

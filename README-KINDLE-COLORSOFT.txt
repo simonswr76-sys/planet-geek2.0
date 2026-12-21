@@ -21,3 +21,16 @@ COMPATIBILITÉ :
 
 INSTALLATION :
 Publier le contenu complet du dossier planet-geek2.0-main sur le même emplacement GitHub Pages qu'avant, sans changer l'adresse du site. Garder une copie de sauvegarde du dossier précédent.
+
+
+BIBLIOTHEQUE KINDLE :
+- Nouvelle section "Bibliothèque Kindle" dans coffre.html.
+- 10 histoires originales téléchargeables individuellement au format TXT UTF-8.
+- Livres rangés par collections : Minecraft, Humour, Aventure, Fantastique, etc.
+- Recherche par titre et collection.
+- Filtres : Tous, Déjà installés, À télécharger, Déjà lus.
+- Cases "Déjà installé" et "Déjà lu" sauvegardées dans localStorage avec la clé indépendante
+  "planetGeekKindleLibraryV1".
+- Cette progression est indépendante des sauvegardes des mini-jeux et des autres données Planet Geek.
+- Le téléchargement du fichier ne coche pas automatiquement "Déjà installé" : il faut cocher la case
+  après avoir transféré le livre sur la liseuse.

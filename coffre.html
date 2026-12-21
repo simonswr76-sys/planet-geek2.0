@@ -63,7 +63,7 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin:28px 0 8px}
 <main>
 <a class="back" href="index.html">← Retour à Planet Geek</a>
 <header><div class="eyebrow">Planet Geek · Zone spéciale liseuse</div><h1>Le Coffre Caché</h1>
-<p>Des petits jeux tactiles et colorés, pensés pour l'écran du Kindle Colorsoft : interface simple, couleurs douces et presque aucune animation.</p></header>
+<p>Des petits jeux tactiles et colorés, pensés pour l'écran du Kindle Colorsoft : interface simple, couleurs douces et presque aucune animation.</p><p style="margin-top:12px"><a class="download" href="#bibliotheque-kindle">📚 Ouvrir la Bibliothèque Kindle</a></p></header>
 <div class="notice"><strong>Sauvegarde automatique :</strong> les parties et records des jeux Kindle sont enregistrés sur l'appareil et dans le navigateur utilisé. Les sauvegardes historiques de Planet Geek restent intactes.</div>
 
 <h2 class="section-title">Arcade Colorsoft</h2>
@@ -120,6 +120,30 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin:28px 0 8px}
 <article class="book"><div class="cover" aria-hidden="true">📘</div><h2>Livre 1</h2><p>Remplace ce titre et ajoute ton fichier PDF autorisé.</p><a class="download" href="livre-1.pdf" download>Télécharger le livre 1</a></article>
 <article class="book"><div class="cover" aria-hidden="true">📗</div><h2>Livre 2</h2><p>Remplace ce titre et ajoute ton fichier PDF autorisé.</p><a class="download" href="livre-2.pdf" download>Télécharger le livre 2</a></article>
 </section>
+
+<section class="kindle-library" id="bibliotheque-kindle" aria-labelledby="library-title">
+  <div class="library-heading">
+    <div><span class="library-kicker">PLANET GEEK · LECTURE</span><h2 id="library-title">Bibliothèque Kindle</h2>
+    <p>Des histoires originales à télécharger et à ranger dans tes collections.</p></div>
+    <div class="library-count" id="library-count" aria-live="polite">0 / 10 installés</div>
+  </div>
+  <div class="library-tools">
+    <label class="library-search-label" for="library-search">Rechercher un livre</label>
+    <input id="library-search" type="search" placeholder="Titre, collection..." autocomplete="off">
+    <div class="library-filters" role="group" aria-label="Filtrer les livres">
+      <button type="button" class="library-filter active" data-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" class="library-filter" data-filter="installed" aria-pressed="false">Déjà installés</button>
+      <button type="button" class="library-filter" data-filter="todo" aria-pressed="false">À télécharger</button>
+      <button type="button" class="library-filter" data-filter="read" aria-pressed="false">Déjà lus</button>
+    </div>
+  </div>
+  <div id="library-collections" class="library-collections"></div>
+  <p id="library-empty" class="library-empty" hidden>Aucun livre ne correspond à ta recherche.</p>
+  <p class="library-save-note" id="library-save-note" aria-live="polite">Tes cases cochées sont sauvegardées automatiquement sur cet appareil.</p>
+</section>
+<link rel="stylesheet" href="kindle-library.css">
+<script src="kindle-library.js" defer></script>
+
 <footer>Planet Geek · Coffre Colorsoft · Sauvegardes locales</footer>
 </main>
 <script src="kindle-arcade.js"></script>
