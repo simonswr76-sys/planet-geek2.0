@@ -34,11 +34,3 @@ BIBLIOTHEQUE KINDLE :
 - Cette progression est indépendante des sauvegardes des mini-jeux et des autres données Planet Geek.
 - Le téléchargement du fichier ne coche pas automatiquement "Déjà installé" : il faut cocher la case
   après avoir transféré le livre sur la liseuse.
-
-
-COUVERTURES JEUNESSE :
-- 10 couvertures illustrées originales ajoutées dans assets/covers/.
-- Chaque fiche de livre affiche sa couverture, son titre, sa collection et sa description.
-- Les titres et collections correspondent aux fichiers TXT existants.
-- Les histoires présentes dans cette édition restent des premières versions courtes : elles ne font pas encore 150 pages.
-- Le nombre de pages dépend aussi de la taille de police et de la mise en page de la liseuse.

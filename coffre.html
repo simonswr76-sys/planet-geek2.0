@@ -114,6 +114,18 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin:28px 0 8px}
 </article>
 </section>
 
+<section class="kindle-library" id="planet-backup" aria-labelledby="backup-title">
+<h2 id="backup-title">Sauvegarde complète de Planet Geek</h2>
+<p>Exporte les données enregistrées par les jeux, le profil, les pièces, les niveaux, les records et la bibliothèque sur cet appareil.</p>
+<div class="library-formats">
+<button type="button" class="library-download" id="export-planet-backup">Exporter ma sauvegarde</button>
+<label class="library-download" for="import-planet-backup" style="cursor:pointer">Importer une sauvegarde</label>
+<input id="import-planet-backup" type="file" accept="application/json,.json" hidden>
+</div>
+<p class="library-save-note" id="planet-backup-status" aria-live="polite">La sauvegarde reste dans le navigateur. Exporte-la régulièrement pour en garder une copie.</p>
+</section>
+<script src="planet-backup.js" defer></script>
+
 <h2 class="section-title">Espace livres</h2>
 <p class="muted">Emplacements conservés pour tes PDF autorisés.</p>
 <section class="books" aria-label="Livres à télécharger">

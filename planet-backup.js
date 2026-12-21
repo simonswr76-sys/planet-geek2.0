@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const exportBtn=document.getElementById('export-planet-backup');
+const importInput=document.getElementById('import-planet-backup');
+const status=document.getElementById('planet-backup-status');
+if(!exportBtn||!importInput||!status)return;
+const prefix='planetGeek';
+function collect(){const data={format:'planet-geek-backup',version:1,createdAt:new Date().toISOString(),origin:location.origin,items:{}};for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key && (key.startsWith(prefix)||key.toLowerCase().includes('mahjong')||key.toLowerCase().includes('kindle')||key.toLowerCase().includes('planet'))){data.items[key]=localStorage.getItem(key)}}return data}
+exportBtn.addEventListener('click',()=>{try{const blob=new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='planet-geek-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);status.textContent='Sauvegarde exportée. Garde le fichier JSON en lieu sûr.'}catch(e){status.textContent='Impossible de créer la sauvegarde dans ce navigateur.'}});
+importInput.addEventListener('change',async()=>{const file=importInput.files&&importInput.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='planet-geek-backup'||!data.items||typeof data.items!=='object')throw new Error('invalid');const entries=Object.entries(data.items);if(!entries.length)throw new Error('empty');for(const [key,value] of entries){if(typeof key==='string'&&typeof value==='string')localStorage.setItem(key,value)}status.textContent='Sauvegarde importée. Recharge la page pour actualiser tous les jeux et menus.'}catch(e){status.textContent='Fichier invalide ou illisible : aucune donnée importée.'}finally{importInput.value=''}});
+})();
