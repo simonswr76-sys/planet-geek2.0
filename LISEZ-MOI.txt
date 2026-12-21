@@ -1,0 +1,14 @@
+LE VILLAGE DES 1 000 BLOCS — LIVRE 01
+
+Ouvre le fichier index.html sur ton ordinateur pour afficher les boutons :
+- Télécharger en EPUB
+- Télécharger en PDF
+- Télécharger en TXT
+
+La couverture JPG est également fournie.
+
+Pour transférer un fichier par câble USB : connecte la Kindle, ouvre son dossier
+documents, copie le fichier compatible, puis éjecte la liseuse proprement.
+Pour une Kindle récente, l'EPUB est généralement préférable via le service
+officiel « Envoyer vers Kindle ». Le transfert USB direct de fichiers EPUB
+n'est pas pris en charge sur tous les modèles.
