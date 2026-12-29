@@ -1,0 +1,18 @@
+html.pg-nova{--n:#38bdf8;--v:#8b5cf6;background:#070b1f}
+.pg-nova body{background:radial-gradient(900px 500px at 10% -5%,#1d3a8a66,transparent),radial-gradient(800px 500px at 100% 0,#5b21b666,transparent),#070b1f fixed;color:#eef2ff}
+.pg-nova body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#7dd3fc88 1px,transparent 1.5px),radial-gradient(#a78bfa66 1px,transparent 1.5px);background-size:137px 151px,211px 193px;animation:pgdrift 60s linear infinite}
+@keyframes pgdrift{to{background-position:137px 302px,-211px 193px}}
+@view-transition{navigation:auto}
+.pg-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#0b1030e6;border-bottom:1px solid #38bdf844;position:relative;z-index:5}
+.pg-nav a{flex:none;padding:9px 13px;border-radius:10px;color:#dbe4ff;text-decoration:none;font:600 14px system-ui}
+.pg-nav a:hover,.pg-nav a[aria-current]{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff}
+.pg-nova .game-card{border:1px solid #38bdf833;border-radius:18px;box-shadow:0 12px 30px #0006;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pg-nova .game-card:hover,.pg-nova .game-card:focus-within{transform:translateY(-5px);border-color:var(--n);box-shadow:0 0 0 1px var(--v),0 18px 40px #4f46e555}
+.pg-nova button{transition:filter .15s,transform .1s}.pg-nova button:hover{filter:brightness(1.15)}.pg-nova button:active{transform:scale(.96)}
+.pg-pop{position:fixed;left:50%;top:20%;translate:-50%;z-index:99;padding:20px 30px;border-radius:18px;background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;font:800 22px system-ui;box-shadow:0 0 50px #8b5cf6;animation:pgpop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pgpop{from{scale:.3;opacity:0}}
+.pg-fs{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:40;border:1px solid #38bdf8;border-radius:10px;background:#0b1030cc;color:#fff;padding:8px 11px}
+.pg-reduced-motion *,.pg-reduced-motion *::before,.pg-eco *,.pg-eco *::before{animation:none!important;transition:none!important}
+.pg-eco body::before{display:none}.pg-eco *{backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){.pg-nova *,.pg-nova *::before{animation:none!important;transition:none!important}}
+.pg-nova header.topbar{flex-wrap:wrap;height:auto}.topbar>.pg-nav{order:99;flex:0 0 100%;grid-column:1/-1;min-width:0;box-sizing:border-box}

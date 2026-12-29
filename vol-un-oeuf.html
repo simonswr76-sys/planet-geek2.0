@@ -249,4 +249,5 @@ window.__PG={S,player,thieves,PORTALS,HP,NEST,get eggs(){return eggs},get carrie
  pad.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;try{pad.setPointerCapture(id)}catch{}mv(e)});pad.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});const end=e=>{if(e.pointerId!==id)return;id=null;k.style.transform='none';set(0,0)};pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end)})();
 window.__PG_OK=true;
 
-</script></body></html>
+</script><script src="pg-catalog.js"></script><script src="pg-nova.js"></script>
+</body></html>
