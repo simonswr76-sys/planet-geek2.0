@@ -16,3 +16,5 @@ html.pg-nova{--n:#38bdf8;--v:#8b5cf6;background:#070b1f}
 .pg-eco body::before{display:none}.pg-eco *{backdrop-filter:none!important}
 @media(prefers-reduced-motion:reduce){.pg-nova *,.pg-nova *::before{animation:none!important;transition:none!important}}
 .pg-nova header.topbar{flex-wrap:wrap;height:auto}.topbar>.pg-nav{order:99;flex:0 0 100%;grid-column:1/-1;min-width:0;box-sizing:border-box}
+.pg-nova .menu-toggle,.pg-nova #quick-dock{display:none!important}
+@media(min-width:900px){.pg-nav{flex-wrap:wrap;justify-content:center}}
