@@ -27,3 +27,6 @@ L’historique et le temps de jeu commencent à partir de cette version.
 
 ## Coffres retirés
 - Coffre quotidien retiré de toutes les pages, fichiers secrets et ancienne archive supprimés. L’XP déjà gagnée est conservée.
+
+## Parc et héros
+- Parc à Dinos (`pg_parc_dinos_v1`), avatar, badges et records sur le profil (`pg_hero_v1`), confettis.

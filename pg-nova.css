@@ -18,3 +18,8 @@ html.pg-nova{--n:#38bdf8;--v:#8b5cf6;background:#070b1f}
 .pg-nova header.topbar{flex-wrap:wrap;height:auto}.topbar>.pg-nav{order:99;flex:0 0 100%;grid-column:1/-1;min-width:0;box-sizing:border-box}
 .pg-nova .menu-toggle,.pg-nova #quick-dock{display:none!important}
 @media(min-width:900px){.pg-nav{flex-wrap:wrap;justify-content:center}}
+.hero{max-width:1000px;margin:16px auto;padding:20px;text-align:center;border:1px solid #38bdf855;border-radius:22px;background:#0f1640cc;color:#eef2ff}
+.hero .av{width:130px;height:130px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:70px;box-shadow:0 0 40px #8b5cf6;animation:pgfloat 3s ease-in-out infinite}
+@keyframes pgfloat{50%{translate:0 -9px}}
+.hero .xp{height:16px;border-radius:9px;background:#1e293b;overflow:hidden}.hero .xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#8b5cf6);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.hero .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.hero .badges div{display:grid;padding:12px;border-radius:14px;background:#1e2a5c;filter:grayscale(1);opacity:.55}.hero .badges b{font-size:36px}.hero .badges .ok{filter:none;opacity:1;box-shadow:0 0 20px #facc1588}
