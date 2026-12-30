@@ -13,14 +13,17 @@ for(const z of[-100,-30]){for(const x of[590,610])box(1.5,30,1.5,mat('#facc15',.
 for(const z of[-90,70]){box(28,9,90,mat('#7f1d1d',.5,.3),652,2,z);box(20,10,16,mat('#f1f5f9'),652,11,z-30)}
 // bâtiments où l'on peut entrer
 const rooms=[],doors=[],bags=[];
-function room(name,x,z,w,d,c){flat(w,d,'#c9b79c',x,z,.36);const m=mat(c),wall=(a,b,p,q)=>{box(p,5,q,m,a,2.8,b);walls.push([a-p/2,a+p/2,b-q/2,b+q/2])};
-wall(x,z-d/2,w,.8);wall(x-w/2,z,.8,d);wall(x+w/2,z,.8,d);const side=(w-5)/2;wall(x-w/2+side/2,z+d/2,side,.8);wall(x+w/2-side/2,z+d/2,side,.8);
-const door=box(5,4.4,.4,mat('#5b3a22',.6),x,2.5,z+d/2),rect=[x-2.5,x+2.5,z+d/2-.4,z+d/2+.4];walls.push(rect);doors.push({m:door,x,z:z+d/2,hp:100,rect});
+function room(name,x,z,w,d,c,gap){flat(w,d,'#c9b79c',x,z,.36);const m=mat(c),wall=(a,b,p,q)=>{box(p,5,q,m,a,2.8,b);walls.push([a-p/2,a+p/2,b-q/2,b+q/2])};
+wall(x,z-d/2,w,.8);wall(x-w/2,z,.8,d);wall(x+w/2,z,.8,d);const g=gap||5,side=(w-g)/2;wall(x-w/2+side/2,z+d/2,side,.8);wall(x+w/2-side/2,z+d/2,side,.8);
+if(!gap){const door=box(5,4.4,.4,mat('#5b3a22',.6),x,2.5,z+d/2),rect=[x-2.5,x+2.5,z+d/2-.4,z+d/2+.4];walls.push(rect);doors.push({m:door,x,z:z+d/2,hp:100,rect})}
 const roof=box(w+1,.6,d+1,mat('#57534e'),x,5.5,z);sign(name,x,7.4,z+d/2+.5);rooms.push({name,x,z,w,d,roof})}
 room('BANQUE',24,-24,26,24,'#e7e2d6');room('ÉPICERIE',-24,24,18,16,'#c98f72');room('VILLA',72,72,18,16,'#bfd8d2');room('ENTREPÔT',530,-60,30,26,'#8b98a5');room('HANGAR',-380,-120,34,28,'#9fb1ba');
+room('ARMURERIE',-24,-24,26,22,'#7f1d1d',6);room('CONCESSION',72,24,32,28,'#e2e8f0',12);room('GARAGE',24,72,28,24,'#1d4ed8',12);
+for(let i=0;i<6;i++){box(.25,.25,1.6,mat('#111111',.3,.8),-34+i*4,2.6,-34);box(.2,.5,.3,mat('#6b3f22'),-34+i*4,2.3,-34.3)}box(10,1.2,1.4,mat('#4a2c17'),-24,1,-31);walls.push([-29,-19,-31.7,-30.3]);
+[['#dc2626',-9],['#f59e0b',9]].forEach(([c,u])=>{const m=car(c);m.position.set(72+u,0,18);m.rotation.y=-u/14;walls.push([70.5+u,73.5+u,15.5,20.5])});for(const u of[-11,11])box(1,4,1,mat('#dc2626',.4,.6),24+u,2.3,66);
 function solid(w,h,dp,c,x,z){box(w,h,dp,mat(c,.5,.3),x,h/2+.36,z);walls.push([x-w/2,x+w/2,z-dp/2,z+dp/2])}
 solid(16,1.3,1.2,'#6b4226',21,-22);solid(7,1.1,3,'#334155',-24,20);solid(6,1,3,'#7c2d12',72,70);solid(6,4,4,'#92700c',530,-68);solid(6,4,4,'#92700c',522,-54);
-for(const[x,z,v]of[[18,-32,250],[24,-32,250],[30,-32,250],[-30,19,60],[78,67,120],[540,-70,200]]){const b=box(1.4,1,1,mat('#166534',.6),x,.9,z);bags.push({m:b,x,z,v,wait:0})}
+for(const[x,z,v]of[[18,-32,500],[24,-32,500],[30,-32,600],[-30,19,60],[78,67,120],[540,-70,200]]){const b=box(1.4,1,1,mat('#166534',.6),x,.9,z);bags.push({m:b,x,z,v,wait:0})}
 sign('$ COFFRE',24,4,-33);
 return{rooms,doors,guards:[[16,-29],[32,-29],[24,-18],[536,-55],[-372,-115]],
 shootDoor(o,yaw,range,dmg){for(const d of doors){if(d.hp<=0)continue;const dx=d.x-o.position.x,dz=d.z-o.position.z,n=Math.hypot(dx,dz);if(n<Math.min(range,16)&&(dx*Math.sin(yaw)+dz*Math.cos(yaw))/n>.75){d.hp-=dmg;d.m.position.x=d.x+(Math.random()-.5)*.3;if(d.hp<=0){walls.splice(walls.indexOf(d.rect),1);d.m.rotation.x=-Math.PI/2;d.m.position.set(d.x,.45,d.z-2.2);d.wait=60}return true}}return false},
