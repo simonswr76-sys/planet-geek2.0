@@ -89,5 +89,5 @@ $('creatorInvincible').onclick=()=>{saved.invincible=!saved.invincible;save();$(
 $('creatorJump').onclick=()=>{saved.superJump=!saved.superJump;save();$('creatorStatus').textContent='Super saut : '+(saved.superJump?'ACTIVÉ':'désactivé');notify('Super saut mis à jour')};
 addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='g'){e.preventDefault();if(saved.creatorUnlocked){$('creator').classList.remove('hidden')}else{const code=prompt('Code créateur :');if(code==='simonSWR'){saved.creatorUnlocked=true;save();$('creator').classList.remove('hidden');notify('Bienvenue dans le Creator Lab !')}}}});
 function animate(){requestAnimationFrame(animate);let dt=Math.min(clock2.getDelta(),.04);update(dt);for(let o of world.children){if(o.userData.goal)o.rotation.z=Math.sin(performance.now()*.0008)*.08}renderer.render(scene,camera)}animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script><script src="pg-catalog.js"></script><script src="pg-nova.js"></script>
+</script><script src="js/pg-catalog.js"></script><script src="js/pg-nova.js"></script>
 </body></html>

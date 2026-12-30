@@ -7,7 +7,7 @@
 <meta name="description" content="Planet Geek : mini-jeux gratuits, défis, XP, pièces PG, boutique virtuelle et progression. Joue et améliore ton profil !">
 <meta name="color-scheme" content="dark">
 <title>Planet Geek — Pass de saison</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/mobile.css">
 <style id="planet-geek-multipage">
 /* Planet Geek — grande mise à jour multipage */
 body[data-page] { min-height:100vh; }
@@ -125,7 +125,7 @@ body[data-page="stats"] #progression-planet {display:block!important}
  body[data-page] .page-welcome{padding:10px 16px}
 }
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/planet-geek-180.png"><link rel="stylesheet" href="planet-geek-hub.css"><link rel="stylesheet" href="pg-nova.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/planet-geek-180.png"><link rel="stylesheet" href="css/planet-geek-hub.css"><link rel="stylesheet" href="css/pg-nova.css">
 </head>
 <body data-page="pass"><a class="pg-centre-shortcut" href="centre-pg.html" aria-label="Ouvrir le Centre Planet Geek">✨ Centre PG</a>
 <header class="topbar">
@@ -313,11 +313,11 @@ body[data-page="stats"] #progression-planet {display:block!important}
     <div class="modal-bottom"><span id="game-help">Amuse-toi bien !</span><div class="modal-actions"><button id="claim-xp" class="claim-xp-btn">✓ TERMINER LA PARTIE · +10 XP</button><button id="restart-game" class="restart-btn">↻ RECOMMENCER</button></div></div>
   </div>
 </div>
-<script src="games.js"></script><script src="app.js"></script>
-<script src="upgrade.js"></script>
+<script src="js/games.js"></script><script src="js/app.js"></script>
+<script src="js/upgrade.js"></script>
 <script>
 (()=>{const btn=document.getElementById('menu-toggle');const menu=document.getElementById('quick-dock');if(!btn||!menu)return;const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Ouvrir le menu')};btn.addEventListener('click',()=>{const opening=menu.hidden;menu.hidden=!opening;btn.setAttribute('aria-expanded',String(opening));btn.setAttribute('aria-label',opening?'Fermer le menu':'Ouvrir le menu')});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))close()})})();
 </script>
-<script src="planet-geek-hub.js"></script><script src="pg-catalog.js"></script><script src="pg-nova.js"></script>
+<script src="js/planet-geek-hub.js"></script><script src="js/pg-catalog.js"></script><script src="js/pg-nova.js"></script>
 </body>
 </html>
