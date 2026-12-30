@@ -3,14 +3,14 @@ let gore=localStorage.getItem('pgSoleilSangV1')!=='non';
 const btn=document.getElementById('gore'),label=()=>btn.textContent='Sang : '+(gore?'oui':'non');label();btn.onclick=()=>{gore=!gore;localStorage.setItem('pgSoleilSangV1',gore?'oui':'non');label();btn.blur()};
 const srgb=c=>{const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t},canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c};
 const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{top:{value:new T.Color()},low:{value:new T.Color()}},vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top,low;varying float h;void main(){gl_FragColor=vec4(mix(low,top,pow(max(h,0.),.6)),1.);}'});
-const dome=new T.Mesh(new T.SphereGeometry(700,24,16),skyMat);dome.renderOrder=-1;sc.add(dome);
+const dome=new T.Mesh(new T.SphereGeometry(300,24,16),skyMat);dome.renderOrder=-1;sc.add(dome);
 const puff=srgb(canvas(128,64,g=>{for(let i=0;i<14;i++){const x=25+Math.random()*78,y=25+Math.random()*16,r=g.createRadialGradient(x,y,0,x,y,22);r.addColorStop(0,'#fff9');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(0,0,128,64)}}));
 const clouds=Array.from({length:16},()=>{const s=new T.Sprite(new T.SpriteMaterial({map:puff,fog:false,depthWrite:false}));s.scale.set(110,45,1);s.position.set(Math.random()*800-400,110+Math.random()*60,Math.random()*800-400);sc.add(s);return s});
 const lit=srgb(canvas(256,256,g=>{g.fillStyle='#000';g.fillRect(0,0,256,256);for(let y=0;y<8;y++)for(let x=0;x<6;x++)if(Math.random()<.45){g.fillStyle='#ffd58a';g.fillRect(8+x*42,6+y*32,28,22)}}));
 F.forEach(m=>{m.emissiveMap=lit;m.emissive.set(0xffffff);m.emissiveIntensity=0;m.needsUpdate=true});
-const grain=srgb(canvas(256,256,g=>{for(let i=0;i<9000;i++){const v=72+Math.random()*16|0;g.fillStyle=`rgb(${v},${v+2},${v+5})`;g.fillRect(Math.random()*256,Math.random()*256,2,2)}}));grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.repeat.set(40,40);grain.anisotropy=8;
-const road=new T.Mesh(new T.PlaneGeometry(360,360),new T.MeshStandardMaterial({map:grain,roughness:.9}));road.rotation.x=-Math.PI/2;road.position.y=.008;road.receiveShadow=true;sc.add(road);
-const foam=[0,1,2].map(i=>box(360,.06,1.2,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}),0,-.3,292+i*7));
+const grain=srgb(canvas(256,256,g=>{for(let i=0;i<9000;i++){const v=72+Math.random()*16|0;g.fillStyle=`rgb(${v},${v+2},${v+5})`;g.fillRect(Math.random()*256,Math.random()*256,2,2)}}));grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.repeat.set(64,64);grain.anisotropy=8;
+const road=new T.Mesh(new T.PlaneGeometry(580,580),new T.MeshStandardMaterial({map:grain,roughness:.9}));road.rotation.x=-Math.PI/2;road.position.y=.008;road.receiveShadow=true;sc.add(road);
+const foam=[0,1,2].map(i=>box(600,.06,1.2,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5}),0,-.3,412+i*7));
 const ball=new T.SphereGeometry(.11,6,5),drop=new T.MeshStandardMaterial({color:0x8a0b0b,roughness:.3}),disc=new T.CircleGeometry(1,18),flashM=new T.MeshBasicMaterial({color:0xffd34d});
 const parts=[];function add(mesh,pos,life,v){mesh.position.copy(pos);Object.assign(mesh,{life,v});sc.add(mesh);parts.push(mesh);return mesh}
 const veil=document.getElementById('veil');let shake=0,hurt=0;
@@ -21,6 +21,6 @@ flash(p,yaw){add(new T.Mesh(ball,flashM),p.clone().add(new T.Vector3(Math.sin(ya
 hurt(){hurt=.5;shake=.2},
 tick(d,now,day,sky){dome.position.copy(cam.position);skyMat.uniforms.low.value.copy(sky);skyMat.uniforms.top.value.setHex(0x050a1f).lerp(new T.Color(0x2f74c9),day);
 for(const c of clouds){c.position.x+=d*3;if(c.position.x>420)c.position.x=-420;c.material.opacity=.15+day*.75}
-F.forEach(m=>m.emissiveIntensity=Math.max(0,.6-day));foam.forEach((f,i)=>{f.position.z=292+i*7+Math.sin(now/700+i*2)*2});
+F.forEach(m=>m.emissiveIntensity=Math.max(0,.6-day));foam.forEach((f,i)=>{f.position.z=412+i*7+Math.sin(now/700+i*2)*2});
 for(let i=parts.length;i--;){const m=parts[i];if(m.v){m.v.y-=14*d;m.position.addScaledVector(m.v,d);if(m.position.y<.1)m.position.y=.1}if(m.grow)m.scale.setScalar(Math.min(1.3,m.scale.x+d));if((m.life-=d)<=0){sc.remove(m);parts.splice(i,1)}}
 if(shake>0){shake-=d;cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake}hurt=Math.max(0,hurt-d);veil.style.opacity=hurt*1.6}}};
