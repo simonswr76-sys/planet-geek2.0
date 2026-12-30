@@ -14,8 +14,9 @@ for(let i=0;i<10;i++){const f=person('#111827');box(.56,.16,.56,mat('#dc2626'),0
 const shots=[];function tracer(p,q,c){const l=new T.Line(new T.BufferGeometry().setFromPoints([p.clone().setY(1.4),q.clone().setY(1.4)]),new T.LineBasicMaterial({color:c}));l.life=.07;sc.add(l);shots.push(l)}
 function shoot(o,yaw){const w=G[S.gun];if(cool>0)return;cool=w.cd;let best=null,bd=w.range;
 for(const f of foes){if(f.dead)continue;const dx=f.position.x-o.position.x,dz=f.position.z-o.position.z,n=Math.hypot(dx,dz);if(n<bd&&(dx*Math.sin(yaw)+dz*Math.cos(yaw))/n>.82){best=f;bd=n}}
-const end=best?best.position:o.position.clone().add(new T.Vector3(Math.sin(yaw)*w.range,0,Math.cos(yaw)*w.range));tracer(o.position,end,0xffe066);
-if(best&&(best.hp-=w.dmg)<=0){best.dead=6;best.rotation.x=-1.57;S.money+=25;S.kills++;say('Bandit neutralisé : +25 $');store()}}
+const end=best?best.position:o.position.clone().add(new T.Vector3(Math.sin(yaw)*w.range,0,Math.cos(yaw)*w.range));tracer(o.position,end,0xffe066);a.fx.flash(o.position,yaw);
+if(best){best.hp-=w.dmg;a.fx.hit(best.position,best.hp<=0)}
+if(best&&best.hp<=0){best.dead=6;best.rotation.x=-1.57;S.money+=25;S.kills++;say('Bandit neutralisé : +25 $');store()}}
 const near=()=>shops.find(s=>Math.hypot(me.position.x-s.x,me.position.z-s.z)<7);
 function buy(){const s=near();if(!s)return;const pay=n=>{if(S.money<n){say(`Il te faut ${n} $`);return false}S.money-=n;return true};
 if(s.n==='ARMES'){const i=G.findIndex((_,i)=>!S.guns.includes(i));if(i<0)say('Tu as déjà toutes les armes');else if(pay(G[i].p)){S.guns.push(i);S.gun=i;say(G[i].n+' acheté')}}
@@ -26,9 +27,9 @@ addEventListener('keydown',e=>{if(e.code==='KeyF'||e.code==='Space'){e.preventDe
 const b=$('fire');b.onpointerdown=()=>fire=true;b.onpointerup=b.onpointerleave=b.onpointercancel=()=>fire=false;$('buy').onclick=buy;$('swap').onclick=swap;addEventListener('blur',()=>fire=false);
 return(d,o,ride,yaw)=>{clock+=d;cool-=d;msgT-=d;gun.scale.z=1+S.gun*.4;if(fire&&!ride)shoot(o,yaw);
 for(const f of foes){if(f.dead){if((f.dead-=d)<=0)spawn(f);continue}const dx=o.position.x-f.position.x,dz=o.position.z-f.position.z,n=Math.hypot(dx,dz);
-if(ride&&n<2.6&&Math.abs(ride.v)>6){f.dead=6;f.rotation.x=-1.57;S.money+=10;continue}
+if(ride&&n<2.6&&Math.abs(ride.v)>6){a.fx.hit(f.position,true);f.dead=6;f.rotation.x=-1.57;S.money+=10;continue}
 if(n<28){f.rotation.y=Math.atan2(dx,dz);if(n>10){const x=f.position.x+dx/n*4*d,z=f.position.z+dz/n*4*d;if(!hit(x,z,.6))f.position.set(x,0,z)}
-if(n<18&&(f.cd-=d)<=0){f.cd=1.4;tracer(f.position,o.position,0xff5533);if(Math.random()<.6)hp-=ride?3:8}}f.legs.forEach((l,i)=>l.rotation.x=n<28&&n>10?Math.sin(clock*9+i*3.14)*.6:0)}
+if(n<18&&(f.cd-=d)<=0){f.cd=1.4;tracer(f.position,o.position,0xff5533);if(Math.random()<.6){hp-=ride?3:8;a.fx.hurt()}}}f.legs.forEach((l,i)=>l.rotation.x=n<28&&n>10?Math.sin(clock*9+i*3.14)*.6:0)}
 for(let i=shots.length;i--;)if((shots[i].life-=d)<=0){sc.remove(shots[i]);shots[i].geometry.dispose();shots[i].material.dispose();shots.splice(i,1)}
 if(hp<=0){hp=100;S.money=Math.max(0,S.money-50);cars.forEach(c=>c.v=0);say('K.O. ! Retour au départ (-50 $)');a.respawn()}
 $('buy').hidden=!near()||!!ride;
