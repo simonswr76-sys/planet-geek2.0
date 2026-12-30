@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071323">
+<title>Español Quest — Planet Geek</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/mobile.css">
+<style>
+:root{--eq-cyan:#48eaff;--eq-purple:#a78bfa;--eq-bg:#071323}
+.eq-wrap{max-width:1120px;margin:26px auto;padding:0 18px;color:#eff8ff}
+.eq-hero{padding:30px;border:1px solid #48eaff55;border-radius:22px;background:radial-gradient(circle at 85% 5%,#8d5cff30,transparent 35%),linear-gradient(135deg,#102440,#10142c);box-shadow:0 16px 50px #0005}
+.eq-kicker{color:var(--eq-cyan);font-weight:900;letter-spacing:.16em;font-size:12px}
+.eq-hero h1{font-size:clamp(28px,5vw,48px);margin:10px 0}.eq-hero p{color:#bdcce1;max-width:700px}
+.eq-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.eq-stat{padding:10px 14px;border:1px solid #ffffff20;background:#071528;border-radius:12px;font-weight:800}
+.eq-stat b{color:var(--eq-cyan)}
+.eq-progress{height:9px;border-radius:20px;background:#ffffff18;overflow:hidden;margin-top:14px}.eq-progress span{display:block;height:100%;background:linear-gradient(90deg,#48eaff,#a78bfa);width:0;transition:width .3s}
+.eq-layout{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(260px,.7fr);gap:18px;margin-top:18px}
+.eq-panel{background:linear-gradient(145deg,#101f36,#0a1427);border:1px solid #ffffff1c;border-radius:18px;padding:20px;min-width:0}
+.eq-panel h2{margin:0 0 12px}.eq-muted{color:#aabbd2}.eq-modes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.eq-btn{border:1px solid #48eaff66;background:#102a43;color:#effaff;border-radius:11px;padding:11px 15px;font-weight:800;cursor:pointer;transition:.18s}
+.eq-btn:hover{transform:translateY(-2px);border-color:var(--eq-cyan)}.eq-btn.primary{background:linear-gradient(110deg,#48eaff,#a78bfa);color:#071323;border:0}.eq-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.eq-question{border:1px solid #48eaff33;border-radius:16px;background:#071528;padding:22px;margin-top:12px}
+.eq-tag{font-size:11px;letter-spacing:.13em;color:var(--eq-cyan);font-weight:900}.eq-word{font-size:clamp(28px,5vw,42px);font-weight:900;margin:15px 0;overflow-wrap:anywhere}
+.eq-input{width:100%;padding:14px;border-radius:11px;border:1px solid #ffffff35;background:#081426;color:white;font-size:17px;box-sizing:border-box}
+.eq-feedback{min-height:28px;margin:12px 0;font-weight:800}.eq-good{color:#6ff0b2}.eq-bad{color:#ff9aaa}
+.eq-list{display:grid;gap:9px}.eq-item{display:flex;justify-content:space-between;gap:10px;padding:11px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff12}.eq-item span:last-child{color:var(--eq-cyan);font-weight:800}
+.eq-tip{font-size:13px;color:#aabbd2;line-height:1.55}.eq-actions{display:flex;gap:8px;flex-wrap:wrap}
+.eq-footer{text-align:center;color:#8da2bf;font-size:12px;margin:20px}
+@media(max-width:760px){.eq-layout{grid-template-columns:1fr}.eq-hero{padding:22px}.eq-panel{padding:16px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="planet">◉</span> PLANET <b>GEEK</b></a><nav><a href="jeux.html">← Retour aux jeux</a></nav></header>
+<main class="eq-wrap">
+<section class="eq-hero">
+<div class="eq-kicker">PLANET GEEK · LANGUES · MODE CAMPAGNE</div>
+<h1>🇪🇸 ESPAÑOL QUEST</h1>
+<p>Apprends l'espagnol en jouant : vocabulaire, écoute, écriture et prononciation. Gagne de l'XP, progresse de niveau et reviens chaque jour pour devenir de plus en plus à l'aise.</p>
+<div class="eq-stats"><div class="eq-stat">Niveau <b id="level">1</b></div><div class="eq-stat">XP <b id="xp">0</b></div><div class="eq-stat">Série <b id="streak">0</b> jours</div><div class="eq-stat">Réussites <b id="wins">0</b></div></div>
+<div class="eq-progress"><span id="bar"></span></div><p class="eq-tip" id="progressText">0 / 100 XP vers le niveau suivant</p>
+</section>
+<div class="eq-layout">
+<section class="eq-panel">
+<h2 id="modeTitle">Choisis ton entraînement</h2>
+<p class="eq-muted">Chaque activité travaille une compétence différente. Tu peux refaire les exercices autant que tu veux.</p>
+<div class="eq-modes">
+<button class="eq-btn primary" data-mode="write">✍️ Écrire</button>
+<button class="eq-btn" data-mode="listen">🎧 Écouter</button>
+<button class="eq-btn" data-mode="speak">🎙️ Parler / répéter</button>
+<button class="eq-btn" data-mode="quiz">⚡ Défi mixte</button>
+</div>
+<div class="eq-question">
+<div class="eq-tag" id="taskTag">MISSION D'APPRENTISSAGE</div>
+<div class="eq-word" id="prompt">¡Vamos!</div>
+<p class="eq-muted" id="instruction">Choisis un mode pour commencer.</p>
+<div id="answerArea"></div>
+<div class="eq-feedback" id="feedback" aria-live="polite"></div>
+<div class="eq-actions"><button class="eq-btn primary" id="checkBtn">Vérifier</button><button class="eq-btn" id="nextBtn">Question suivante →</button></div>
+</div>
+<p class="eq-tip" id="speechHelp">La reconnaissance vocale dépend du navigateur et de l'autorisation du micro. Utilise de préférence Chrome ou Edge, avec une connexion sécurisée (HTTPS).</p>
+</section>
+<aside class="eq-panel">
+<h2>📚 Ton carnet de mots</h2><p class="eq-muted">Les mots rencontrés dans les missions.</p>
+<div class="eq-list" id="wordList"></div>
+<hr style="border-color:#ffffff18;margin:18px 0">
+<h2>🎯 Objectif du jour</h2>
+<p id="dailyText" class="eq-muted">Réussis 5 exercices aujourd'hui.</p>
+<div class="eq-progress"><span id="dailyBar"></span></div>
+<p class="eq-tip">Astuce : parle clairement, écoute la prononciation, puis répète la phrase à voix haute. Les accents comptent dans les exercices écrits.</p>
+<button class="eq-btn" id="resetBtn" style="margin-top:8px">Réinitialiser ma progression</button>
+</aside>
+</div>
+<p class="eq-footer">Español Quest sauvegarde ta progression automatiquement sur cet appareil.</p>
+</main>
+<script>
+(()=>{'use strict';
+const BANK=[
+['hola','bonjour','A1','👋'],['adiós','au revoir','A1','👋'],['por favor','s’il te plaît','A1','🙏'],['gracias','merci','A1','💛'],['buenos días','bonjour (matin)','A1','🌞'],['buenas noches','bonne nuit','A1','🌙'],['¿cómo estás?','comment vas-tu ?','A1','🙂'],['estoy bien','je vais bien','A1','😊'],['me llamo','je m’appelle','A1','🧑'],['agua','eau','A1','💧'],['comida','nourriture','A1','🍎'],['casa','maison','A1','🏠'],['escuela','école','A1','🏫'],['amigo','ami','A1','🤝'],['familia','famille','A1','👨‍👩‍👧'],['quiero aprender','je veux apprendre','A1','📖'],['¿dónde está…?','où est… ?','A1','📍'],['no entiendo','je ne comprends pas','A1','❔'],['me gusta','j’aime','A1','⭐'],['hasta luego','à plus tard','A1','👋'],['¿cuánto cuesta?','combien ça coûte ?','A2','💶'],['tengo hambre','j’ai faim','A2','🍽️'],['estoy aprendiendo español','j’apprends l’espagnol','A2','🇪🇸'],['¿puedes ayudarme?','peux-tu m’aider ?','A2','🧭'],['mañana','demain','A2','🌅'],['siempre','toujours','A2','♾️'],['porque','parce que','A2','💬'],['necesito practicar','j’ai besoin de pratiquer','A2','🏋️']
+];
+const KEY='pg_espanol_quest_v1';
+let save=load(),mode='write',current=null,answered=false,recognition=null,recognized='';
+function load(){try{return Object.assign({xp:0,wins:0,done:0,streak:0,lastDay:'',seen:[],today:0,todayKey:''},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return {xp:0,wins:0,done:0,streak:0,lastDay:'',seen:[],today:0,todayKey:''}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(save));renderStats()}
+function today(){return new Date().toISOString().slice(0,10)}
+function renderStats(){let lv=Math.floor(save.xp/100)+1,within=save.xp%100;document.getElementById('level').textContent=lv;document.getElementById('xp').textContent=save.xp;document.getElementById('wins').textContent=save.wins;document.getElementById('streak').textContent=save.streak;document.getElementById('bar').style.width=within+'%';document.getElementById('progressText').textContent=within+' / 100 XP vers le niveau '+(lv+1);let k=today();if(save.todayKey!==k){save.todayKey=k;save.today=0;persist()}document.getElementById('dailyBar').style.width=Math.min(100,save.today/5*100)+'%';document.getElementById('dailyText').textContent=save.today>=5?'Objectif du jour terminé ! Bravo !':save.today+' / 5 exercices réussis aujourd’hui.'}
+function speak(text){if(!('speechSynthesis'in window)){feedback('La lecture vocale n’est pas disponible sur ce navigateur.','bad');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='es-ES';u.rate=.88;speechSynthesis.speak(u)}
+function pick(){let pool=BANK.filter(w=>!save.seen.includes(w[0]));if(!pool.length)pool=BANK;return pool[Math.floor(Math.random()*pool.length)]}
+function make(){answered=false;recognized='';current=pick();save.seen=[...new Set([...save.seen,current[0]])];persist();document.getElementById('feedback').textContent='';let p=document.getElementById('prompt'),ins=document.getElementById('instruction'),area=document.getElementById('answerArea'),tag=document.getElementById('taskTag');area.innerHTML='';document.getElementById('checkBtn').disabled=false;
+if(mode==='write'){tag.textContent='MISSION · ÉCRITURE';p.textContent=current[3]+' '+current[1];ins.textContent='Écris la traduction espagnole exacte.';area.innerHTML='<input class="eq-input" id="answer" autocomplete="off" placeholder="Ta réponse en espagnol…">'}
+if(mode==='listen'){tag.textContent='MISSION · COMPRÉHENSION ORALE';p.textContent='🎧 Écoute puis écris';ins.textContent='Écoute le mot en espagnol, puis écris ce que tu as entendu.';area.innerHTML='<button class="eq-btn primary" id="listenBtn">▶ Écouter en espagnol</button><input class="eq-input" id="answer" style="margin-top:12px" placeholder="Écris le mot entendu…">';area.querySelector('#listenBtn').onclick=()=>speak(current[0]);}
+if(mode==='speak'){tag.textContent='MISSION · PRONONCIATION';p.textContent=current[0];ins.textContent='Écoute le modèle, puis répète-le dans le micro.';area.innerHTML='<div class="eq-actions"><button class="eq-btn" id="modelBtn">🔊 Écouter le modèle</button><button class="eq-btn primary" id="micBtn">🎙️ Démarrer le micro</button></div><p class="eq-tip" id="heard">Ta reconnaissance vocale apparaîtra ici.</p>';area.querySelector('#modelBtn').onclick=()=>speak(current[0]);area.querySelector('#micBtn').onclick=startMic;}
+if(mode==='quiz'){tag.textContent='MISSION · DÉFI MIXTE';p.textContent=current[3]+' '+current[1];ins.textContent='Choisis la bonne traduction espagnole.';let opts=[current[0],...BANK.filter(w=>w!==current).sort(()=>Math.random()-.5).slice(0,3).map(w=>w[0])].sort(()=>Math.random()-.5);area.innerHTML='<div class="eq-list">'+opts.map(v=>'<button class="eq-btn choice" data-v="'+v.replace(/"/g,'&quot;')+'">'+v+'</button>').join('')+'</div>';area.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{area.querySelectorAll('.choice').forEach(x=>x.disabled=true);document.getElementById('answer').value=b.dataset.v;check()})}
+}
+function startMic(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){feedback('La reconnaissance vocale n’est pas prise en charge ici. Essaie Chrome ou Edge, ou passe en mode Écouter.','bad');return}try{recognition=new SR();recognition.lang='es-ES';recognition.interimResults=false;recognition.maxAlternatives=3;recognition.onresult=e=>{recognized=e.results[0][0].transcript.trim();document.getElementById('heard').textContent='J’ai entendu : « '+recognized+' »';};recognition.onerror=e=>feedback('Micro : '+e.error+'. Vérifie l’autorisation du navigateur.','bad');recognition.onend=()=>{if(recognized){let ok=norm(recognized)===norm(current[0]);feedback(ok?'Très bonne prononciation détectée !':'Essaie encore : écoute le modèle et articule doucement.',ok?'good':'bad');if(ok)reward()}};recognition.start()}catch(e){feedback('Impossible de démarrer le micro. Vérifie les permissions.','bad')}}
+function norm(s){return s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,]/g,'').trim().replace(/\s+/g,' ')}
+function feedback(t,kind){let f=document.getElementById('feedback');f.textContent=t;f.className='eq-feedback '+(kind==='good'?'eq-good':kind==='bad'?'eq-bad':'')}
+function check(){if(answered)return;let a=document.getElementById('answer');if(!a){feedback('Utilise le bouton du micro pour répondre à l’oral.','bad');return}let ok=norm(a.value)===norm(current[0]);if(ok){reward()}else feedback('Pas encore. Réponse attendue : '+current[0]+'. Réessaie avec la question suivante.','bad')}
+function reward(){if(answered)return;answered=true;save.xp+=10;save.wins++;save.done++;save.today++;let d=today();if(save.lastDay!==d){let y=new Date();y.setDate(y.getDate()-1);let prev=y.toISOString().slice(0,10);save.streak=save.lastDay===prev?save.streak+1:1;save.lastDay=d}persist();feedback('¡Excelente! +10 XP · '+current[0]+' = '+current[1],'good');document.getElementById('checkBtn').disabled=true;renderWords()}
+function renderWords(){let el=document.getElementById('wordList');let words=save.seen.slice(-8).reverse().map(w=>BANK.find(x=>x[0]===w)).filter(Boolean);el.innerHTML=words.length?words.map(w=>'<div class="eq-item"><span>'+w[3]+' '+w[0]+'</span><span>'+w[1]+'</span></div>').join(''):'<p class="eq-muted">Tes premiers mots apparaîtront ici.</p>'}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('primary',x===b));document.getElementById('modeTitle').textContent=({write:'Écris sans regarder !',listen:'Comprends ce que tu entends !',speak:'Travaille ta prononciation !',quiz:'Enchaîne les bonnes réponses !'})[mode];make()});
+document.getElementById('checkBtn').onclick=check;document.getElementById('nextBtn').onclick=make;
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Effacer toute ta progression Español Quest sur cet appareil ?')){localStorage.removeItem(KEY);save=load();renderStats();renderWords();make();feedback('Progression réinitialisée. ¡Vamos!','good')}};
+renderStats();renderWords();make();
+})();
+</script></body></html>
