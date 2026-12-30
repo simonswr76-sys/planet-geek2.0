@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planet Geek — Mon espace</title>
+<style>body{margin:0;font:16px system-ui}main{max-width:1100px;margin:auto;padding:16px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.game-card{padding:16px;background:#111a44}.game-card a{color:#7dd3fc}input,select,button,.file{padding:10px;border-radius:10px;border:1px solid #38bdf8;background:#111a44;color:#fff;margin:4px 0}</style><link rel="stylesheet" href="css/pg-nova.css"></head><body><main>
+<h1>Mon espace</h1>
+<input id="q" type="search" placeholder="Rechercher un jeu" aria-label="Rechercher un jeu"> <select id="c" aria-label="Catégorie"><option value="">Toutes les catégories</option></select><div class="g" id="results"></div>
+<h2 id="favoris">Favoris</h2><div class="g" id="fav"></div>
+<h2 id="recents">Joués récemment</h2><div class="g" id="rec"></div>
+<h2 id="reglages">Paramètres</h2>
+<p><label><input type="checkbox" id="motion"> Désactiver les animations</label><br><label><input type="checkbox" id="eco"> Mode économie de performances</label></p>
+<h2>Sauvegardes</h2>
+<p>Tes données restent dans ce navigateur, sur cet appareil. Il n’y a pas de synchronisation en ligne : pour changer d’appareil, exporte puis importe le fichier. Effacer les données du navigateur efface ta progression.</p>
+<button id="exp">Exporter mes données</button> <label class="file">Importer une sauvegarde <input type="file" id="imp" accept=".json,application/json"></label><p id="msg" role="status"></p>
+</main><script src="js/pg-catalog.js"></script><script src="js/pg-nova.js"></script><script src="js/pg-espace.js"></script></body></html>

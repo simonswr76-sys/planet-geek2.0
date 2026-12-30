@@ -1,0 +1,14 @@
+(()=>{'use strict';
+const read=(k,d={})=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const od=read('pg_dino_odyssee_v1'),su=read('pg_dino_survie_v1'),fo=read('pg_dino_fouilles_v1'),me=read('pg_dino_meteores_v1'),ca=read('pg_casse_oeufs_v1'),pu=read('pg_puissance_dino_v1'),pa=read('pg_parc_dinos_v1');
+const xp=Number(read('planetGeekProgressV1').xp)||0,lvl=Math.min(100,Math.floor(Math.sqrt(xp/100))+1),low=(lvl-1)**2*100,pct=Math.min(100,(xp-low)/(lvl**2*100-low)*100);
+const hero=read('pg_hero_v1',{c:'#4ade80',h:'🦖'});
+const B=[['🥚','Chasseur d’œufs','100 œufs dans Odyssée',od.eggs,100],['👑','Roi des dinos','300 points en Survie',su.best,300],['🦴','Paléontologue','5 fouilles réussies',fo.wins,5],['☄️','Esquive','1000 points aux Météores',me.best,1000],['🔨','Casseur','Niveau 5 de Casse-Œufs',ca.level,5],['🔴','Stratège','10 victoires',pu.wins,10],['🏞️','Gardien du parc','10 dinos au parc',pa.dinos?.length,10],['⭐','Vétéran','Niveau 10',lvl,10]];
+const s=document.createElement('section');s.className='hero';
+s.innerHTML=`<h2>Mon héros</h2><div class="av"></div><p><select aria-label="Coiffe">${['🦖','👑','🎩','🧢','🚀'].map(e=>`<option>${e}</option>`).join('')}</select> <input type="color" aria-label="Couleur"></p><p>Niveau ${lvl}</p><div class="xp"><i></i></div><h2>Badges</h2><div class="badges">${B.map(([i,n,d,v=0,m])=>`<div class="${v>=m?'ok':''}"><b>${i}</b><strong>${n}</strong><small>${d} : ${Math.min(v||0,m)}/${m}</small></div>`).join('')}</div><h2>Records dinos</h2><p>Odyssée ${od.best||0} m, Survie ${su.best||0}, Météores ${me.best||0}, Casse-Œufs ${ca.best||0}</p>`;
+const top=document.querySelector('header.topbar');top?top.after(s):document.body.prepend(s);
+const av=s.querySelector('.av'),sel=s.querySelector('select'),col=s.querySelector('input');sel.value=hero.h;col.value=hero.c;
+const draw=()=>{av.textContent=hero.h;av.style.background=`radial-gradient(circle,${hero.c},#1e1b4b 75%)`};draw();
+sel.onchange=col.oninput=()=>{hero.h=sel.value;hero.c=col.value;localStorage.setItem('pg_hero_v1',JSON.stringify(hero));draw()};
+requestAnimationFrame(()=>setTimeout(()=>s.querySelector('.xp i').style.width=pct+'%',80));
+})();
