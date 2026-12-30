@@ -4,7 +4,6 @@ function sign(t,x,y,z){const c=document.createElement('canvas');c.width=512;c.he
 // aéroport à l'ouest
 flat(270,320,'#8d9096',-425,0);flat(34,300,'#2c2f33',-500,0,.05);for(let z=-140;z<145;z+=14)box(.8,.05,7,mat('#f5f5f4'),-500,.08,z);
 box(24,12,90,mat('#cfd8e0',.3,.4),-340,6,70);sign('AÉROPORT',-327,15,70);box(7,36,7,mat('#e5e7eb'),-350,18,-90);box(13,6,13,mat('#1d3b53',.1,.7),-350,39,-90);
-for(const[x,z]of[[-420,40],[-420,-50],[-500,100]]){const g=new T.Group(),white=mat('#f4f6f8',.3,.4),body=new T.Mesh(new T.CylinderGeometry(2.4,2.4,26,16),white);body.rotation.x=Math.PI/2;body.position.y=4;const nose=new T.Mesh(new T.SphereGeometry(2.4,16,10),white);nose.position.set(0,4,13);g.add(body,nose);box(30,.4,5,white,0,3.6,0,g);box(11,.35,3,white,0,4.4,-12,g);box(.4,6,4,mat('#1d4ed8'),0,8,-12,g);for(const u of[-6,6])box(1.6,1.6,4,mat('#64748b',.3,.7),u,2.4,1,g);box(.5,2,.5,mat('#222222'),0,1,8,g);g.position.set(x,0,z);sc.add(g);walls.push([x-2.5,x+2.5,z-13,z+15])}
 // pont et port à l'est
 flat(172,20,'#4b4f55',376,0,.02);for(const z of[-10,10]){box(172,1.2,.6,mat('#b91c1c',.5,.4),376,.8,z);for(const x of[335,420]){box(2.5,34,2.5,mat('#b91c1c',.5,.4),x,15,z);for(let k=-4;k<=4;k++){const h=28-Math.abs(k)*5;box(.2,h,.2,mat('#7f1d1d'),x+k*8,h/2,z)}}}
 flat(170,320,'#77736b',545,0);sign('PORT',468,9,-16);

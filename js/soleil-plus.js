@@ -15,7 +15,7 @@ for(let i=0;i<20+monde.guards.length;i++){const f=person(i<20?'#111827':'#1e3a8a
 const shots=[];function tracer(p,q,c){const l=new T.Line(new T.BufferGeometry().setFromPoints([p.clone().setY(1.4),q.clone().setY(1.4)]),new T.LineBasicMaterial({color:c}));l.life=.07;sc.add(l);shots.push(l)}
 function shoot(o,yaw){const w=G[S.gun];if(cool>0)return;cool=w.cd;let best=null,bd=w.range;
 for(const f of foes){if(f.dead)continue;const n=f.position.distanceTo(o.position),dx=f.position.x-a.cam.position.x,dz=f.position.z-a.cam.position.z;if(n<bd&&(dx*Math.sin(yaw)+dz*Math.cos(yaw))/Math.hypot(dx,dz)>(keys.aim?.996:.98)&&!blocked(o.position,f.position)){best=f;bd=n}}
-const end=best?best.position:o.position.clone().add(new T.Vector3(Math.sin(yaw)*w.range,0,Math.cos(yaw)*w.range));tracer(o.position,end,0xffe066);a.fx.flash(o.position,yaw);
+const end=best?best.position:o.position.clone().add(new T.Vector3(Math.sin(yaw)*w.range,0,Math.cos(yaw)*w.range));tracer(o.position,end,0xffe066);a.fx.flash(o.position,yaw);a.sky(w);
 if(!best)monde.shootDoor(o,yaw,w.range,w.dmg);
 if(best){best.hp-=w.dmg;a.fx.hit(best.position,best.hp<=0)}
 if(best&&best.hp<=0){best.dead=6;best.rotation.x=-1.57;S.money+=25;S.kills++;say('Bandit neutralisé : +25 $');store()}}
