@@ -1,6 +1,6 @@
 window.soleilCiel=c=>{const{T,sc,cam,ren,mat,box,walls,builds,me,S,store,keys,look,monde,say,hit}=c,$=i=>document.getElementById(i),V=(x,y,z)=>new T.Vector3(x,y,z);
 // rendu net jusqu'à la 4K
-let hd=localStorage.getItem('pgSoleil4kV1')!=='non';const res=()=>{ren.setPixelRatio(hd?Math.min(Math.max(devicePixelRatio*1.5,2),3840/innerWidth):1);ren.setSize(innerWidth,innerHeight);$('hd').textContent='4K : '+(hd?'oui':'non')};res();addEventListener('resize',res);
+let hd=localStorage.getItem('pgSoleil4kV1')!=='non';const res=()=>{ren.setPixelRatio(hd?Math.min(Math.max(devicePixelRatio,1.5),3840/innerWidth):1);ren.setSize(innerWidth,innerHeight);$('hd').textContent='4K : '+(hd?'oui':'non')};res();addEventListener('resize',res);
 $('hd').onclick=()=>{hd=!hd;localStorage.setItem('pgSoleil4kV1',hd?'oui':'non');res();$('hd').blur()};
 // ciel : soleil, nuages, étoiles
 sc.children.filter(o=>o.renderOrder===-1).forEach(o=>o.visible=false);
@@ -24,12 +24,14 @@ function plane(color){const g=new T.Group(),w=mat('#f4f6f8',.25,.5),col=mat(colo
 cyl(2.2,2.2,22,w,0,4,0);cyl(.2,2.2,5,w,0,4,13.5);cyl(2.2,.6,8,w,0,4,-15);
 for(const s of[-1,1]){box(15,.35,4.5,w,s*8.5,3.6,-.5,g).rotation.y=s*.25;box(6,.25,2.4,w,s*3.5,4.6,-17,g).rotation.y=s*.3;box(.3,2,1.2,col,s*16,4.5,-2.4,g);for(let z=-9;z<10;z+=1.5)box(.1,.45,.55,mat('#1d3b53',.05,.9),s*2.2,4.6,z,g);box(.4,2,.4,mat('#888888',.3,.8),s*3,1.6,0,g);cyl(.8,.8,.5,mat('#111111'),s*3,.8,0).rotation.set(0,0,Math.PI/2)}
 box(.4,7,4,col,0,8,-17,g).rotation.x=-.35;box(4.45,.4,22,col,0,3.6,0,g);box(2.4,.8,1,mat('#10202e',.05,.9),0,5.2,11.5,g);
-g.eng=[-7,7].map(x=>({m:cyl(1.25,1,4.2,col,x,2.6,1),fan:cyl(.9,.9,.2,mat('#222831',.2,.9),x,2.6,3.15),hp:100}));g.rotation.order='YXZ';sc.add(g);return g}
+g.eng=[-7,7].map(x=>({m:cyl(1.25,1,4.2,col,x,2.6,1),fan:cyl(.9,.9,.2,mat('#222831',.2,.9),x,2.6,3.15),hp:100}));for(const s of[-1,1]){box(.12,.5,21,col,s*2.19,3.7,0,g);box(.3,.3,.3,new T.MeshBasicMaterial({color:s<0?0xff2020:0x20ff60}),s*16.2,3.7,-2.6,g);box(.5,.3,6,mat('#c9ced6',.2,.9),s*7,3.45,.5,g)}
+box(.45,1.6,1.6,w,0,9,-17.6,g);g.beacon=box(.4,.3,.4,new T.MeshBasicMaterial({color:0xff3020}),0,6.35,0,g);box(.35,2.6,.35,mat('#888888',.3,.8),0,1.5,9,g);const wheel=box(.6,.9,.9,mat('#111111'),0,.5,9,g);
+g.eng.forEach(e=>{for(let k=0;k<6;k++){const b=new T.Mesh(new T.BoxGeometry(.16,.12,1.6),mat('#cbd2da',.2,.9));b.rotation.y=k*.5236;e.fan.add(b)}const ring=new T.Mesh(new T.TorusGeometry(1.22,.14,10,28),mat('#dfe4ea',.15,.95));ring.position.set(e.m.position.x,2.6,3.1);g.add(ring)});g.rotation.order='YXZ';sc.add(g);return g}
 const mine=[[-500,-135,0,'#dc2626'],[-420,40,-1.57,'#1d4ed8']].map(([x,z,h,col])=>{const g=plane(col);g.position.set(x,0,z);g.rotation.y=h;g.home=[x,z,h];return g});
 const path=new T.CatmullRomCurve3([[-500,0,-60],[-500,0,30],[-500,6,130],[-480,45,300],[-250,90,330],[0,105,150],[60,95,-150],[-150,90,-350],[-440,70,-370],[-500,22,-230],[-500,1,-130]].map(p=>V(...p)),true,'centripetal');
 const ai=['#15803d','#7c3aed','#ea580c'].map((col,i)=>{const g=plane(col);g.u=i/3;g.fall=0;g.wait=0;return g});
 // explosions et fumée
-const bits=[],sg=new T.SphereGeometry(1,8,6),fire=[0xff7a18,0xffd23f,0x3a3a3a].map(k=>new T.MeshBasicMaterial({color:k})),flash=new T.PointLight(0xff8a30,0,120);sc.add(flash);
+const trail=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35,depthWrite:false}),bits=[],sg=new T.SphereGeometry(1,8,6),fire=[0xff7a18,0xffd23f,0x3a3a3a].map(k=>new T.MeshBasicMaterial({color:k})),flash=new T.PointLight(0xff8a30,0,120);sc.add(flash);
 function puff(p,m,s,v,life){if(bits.length>260)return;const b=new T.Mesh(sg,m);b.position.copy(p);b.scale.setScalar(s);Object.assign(b,{v,life});sc.add(b);bits.push(b)}
 function boom(p,n=45){flash.position.copy(p);flash.intensity=8;for(let i=0;i<n;i++)puff(p,fire[i%3],.5+Math.random()*1.8,V(Math.random()-.5,Math.random()-.3,Math.random()-.5).multiplyScalar(30),.5+Math.random()*1.4)}
 function shot(w){const o=cam.position,dir=cam.getWorldDirection(V(0,0,0)),p=V(0,0,0);for(const g of ai){if(g.wait>0||g.fall)continue;for(const e of g.eng){if(e.hp<=0)continue;e.m.getWorldPosition(p);const t=p.clone().sub(o).dot(dir);
@@ -48,7 +50,8 @@ pl=mine.find(g=>Math.hypot(g.position.x-me.position.x,g.position.z-me.position.z
 function crash(){boom(pl.position.clone(),60);pl.position.set(pl.home[0],0,pl.home[1]);pl.rotation.set(0,pl.home[2],0);api.flying=false;me.visible=true;me.position.set(-440,0,0);v=0;say('Crash ! Retour à l’aéroport')}
 addEventListener('keydown',e=>{if(e.code==='KeyT'&&!e.repeat)door()});$('door').onclick=()=>{door();$('door').blur()};
 function tick(d,now){U.t.value+=d;sky.position.copy(cam.position);const a=c.time()*6.283;U.sun.value.set(Math.cos(a)*.8,Math.sin(a),.45).normalize();U.day.value=Math.max(0,Math.min(1,Math.sin(a)*2+.3));
-for(const g of ai){if(g.wait>0){if((g.wait-=d)<=0){g.visible=true;g.u=.95;g.fall=0;g.eng.forEach(e=>{e.hp=100;e.m.visible=e.fan.visible=true})}continue}
+for(const g of[...ai,...mine])g.beacon.visible=now%1000<120;
+for(const g of ai){if(g.position.y>40&&!g.fall&&g.visible&&Math.random()<d*14)puff(V(0,3,-18).applyQuaternion(g.quaternion).add(g.position),trail,.9,V(0,.2,0),2.5);if(g.wait>0){if((g.wait-=d)<=0){g.visible=true;g.u=.95;g.fall=0;g.eng.forEach(e=>{e.hp=100;e.m.visible=e.fan.visible=true})}continue}
 if(g.fall){g.fall+=d;g.position.y-=g.fall*14*d;g.translateZ(30*d);g.rotation.z+=d*1.5;g.rotation.x+=d*.4;puff(g.position,fire[g.fall*20&1?0:2],2,V(0,3,0),1);if(g.position.y<=0){boom(g.position,80);g.visible=false;g.wait=20}}
 else{const low=g.position.y<8;g.u=(g.u+d*(low?28:48)/path.getLength())%1;path.getPointAt(g.u,g.position);g.lookAt(path.getPointAt((g.u+.004)%1));g.eng.forEach(e=>{e.fan.rotation.y+=d*30;if(e.hp<=0&&Math.random()<.4)puff(e.m.getWorldPosition(V(0,0,0)),fire[2],1.2,V(0,2,0),1.2)})}}
 if(api.flying){const p=pl.position,air=p.y>.05;v=Math.max(0,Math.min(75,v+((keys.KeyW?14:0)-(keys.KeyS?22:0)-(air?0:2))*d));const climb=Math.max(-.6,Math.min(.6,.1-look.pitch)),turn=Math.atan2(Math.sin(look.yaw-pl.rotation.y),Math.cos(look.yaw-pl.rotation.y));
@@ -63,4 +66,4 @@ const dir=V(Math.sin(look.yaw)*Math.cos(look.pitch),-Math.sin(look.pitch),Math.c
 if(inside&&bag.visible&&Math.hypot(me.position.x-11,me.position.z-IZ)<2.5){bag.visible=false;looted.add(inside.b);const n=60+Math.random()*140|0;S.money+=n;say(`Butin : +${n} $`);store()}
 $('door').hidden=api.flying||!(inside||nearB());
 for(let i=bits.length;i--;){const b=bits[i];b.position.addScaledVector(b.v,d);b.scale.multiplyScalar(1+d*.6);if((b.life-=d)<=0){sc.remove(b);bits.splice(i,1)}}flash.intensity=Math.max(0,flash.intensity-d*18)}
-const api={flying:false,tick,use,shot};return api};
+const api={flying:false,tick,use,shot,boom,puff:(p,f)=>puff(p,fire[f?0:2],.5,V(0,3,0),1)};return api};
