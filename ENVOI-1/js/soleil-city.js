@@ -58,7 +58,7 @@ let boost,ciel,action,style;const fx=window.soleilFx({T,sc,mat,box,F,cam});
 const plus=window.soleilPlus({sky:w=>{ciel.shot(w);action.shot(w)},cam,monde,keys,fx,T,sc,S,mat,box,person,car,cars,me,hit,store,respawn:()=>{action.reset();ride=null;me.visible=true;me.position.set(0,0,12);yaw=0}});
 boost=window.soleilBoost({T,sc,mat,box,car,cars,me,S,store,keys,monde,say:plus.say,G:plus.G});
 ciel=window.soleilCiel({T,sc,cam,ren,mat,box,walls,builds,me,S,store,keys,look,monde,say:plus.say,hit,time:()=>time});window.soleilAvions=ciel;
-action=window.soleilAction({T,sc,cam,car,cars,box,mat,S,keys,monde,hit,plus,ciel});window.soleilJeu=action;
+action=window.soleilAction({person,fx,me,T,sc,cam,car,cars,box,mat,S,keys,monde,hit,plus,ciel});window.soleilJeu=action;
 style=window.soleilStyle({T,sc,cam,ren,box,mat,cars,me,builds,fx,hit,keys});
 ren.setAnimationLoop(now=>{const d=Math.max(0,Math.min((now-last)/1000,.05));last=now;time=(time+d/240)%1;
 look.idle+=d;const fwd=(keys.KeyW?1:0)-(keys.KeyS?1:0),turn=(keys.KeyA?1:0)-(keys.KeyD?1:0);let o=me;
