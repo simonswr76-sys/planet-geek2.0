@@ -1,7 +1,7 @@
 window.soleilBoost=({T,sc,mat,box,car,cars,me,S,store,keys,monde,say,G})=>{
 const $=i=>document.getElementById(i),ball=(r,c,x,y,z,p)=>{const m=new T.Mesh(new T.SphereGeometry(r,10,8),mat(c));m.position.set(x,y,z);p.add(m)};
 // personnages : visage, mains, chaussures, ceinture
-for(const p of sc.children.filter(o=>o.legs)){for(const x of[-.52,.52])ball(.13,'#c68a63',x,.9,0,p);for(const x of[-.3,.3])ball(.07,'#c68a63',x,2.12,0,p);ball(.06,'#b57a55',0,2.06,.31,p);box(.16,.035,.03,mat('#7a3b32'),0,1.96,.29,p);box(.84,.12,.49,mat('#1c1917'),0,.92,0,p);box(.14,.1,.05,mat('#d4af37',.3,.9),0,.92,.27,p);box(.3,.12,.05,mat('#f1f5f9'),0,1.76,.23,p);p.legs.forEach(l=>box(.34,.17,.52,mat('#0f0f10',.4),0,-.84,.09,l))}
+for(const p of sc.children.filter(o=>o.legs)){for(const x of[-.3,.3])ball(.07,'#c68a63',x,2.12,0,p);ball(.06,'#b57a55',0,2.06,.31,p);box(.16,.035,.03,mat('#7a3b32'),0,1.96,.29,p);box(.84,.12,.49,mat('#1c1917'),0,.92,0,p);box(.14,.1,.05,mat('#d4af37',.3,.9),0,.92,.27,p);box(.3,.12,.05,mat('#f1f5f9'),0,1.76,.23,p);p.legs.forEach(l=>box(.34,.17,.52,mat('#0f0f10',.4),0,-.84,.09,l))}
 // voitures : rétroviseurs, calandre, plaques, pots, jantes, poignées
 function detail(c){const chrome=mat('#d9dee5',.18,.95),noir=mat('#0b0d10',.5);for(const x of[-1.2,1.2]){box(.28,.2,.16,noir,x,1.3,.85,c);box(.05,.07,.35,chrome,x*.93,1.02,-.15,c);box(.08,.2,3,noir,x*.9,.5,0,c)}box(1.1,.28,.06,noir,0,.75,2.4,c);for(let i=0;i<4;i++)box(1,.02,.02,chrome,0,.66+i*.06,2.44,c);for(const z of[2.45,-2.38])box(.75,.18,.03,mat('#f8fafc'),0,z>0?.5:.72,z,c);for(const x of[-.65,.65])box(.18,.18,.3,chrome,x,.5,-2.38,c);for(const x of[-1.3,1.3])for(const z of[-1.5,1.5])for(let k=0;k<3;k++)box(.04,.6,.08,chrome,x,.48,z,c).rotation.x=k*1.05}
 cars.forEach(detail);
